@@ -1,0 +1,2187 @@
+/* =====================================================================
+   BONJOUR, FRANCE. — base stylesheet (core build)
+   01 fonts · 02 tokens · 03 reset/base · 04 typography · 05 layout
+   06 a11y · 07 header & navigation · 08 footer · 09 image frames
+   10 links & buttons · 11 editorial components · 12 fields
+   13 reveals & page intro · 14 cross-document view transitions
+   15–18 home compositions · 19 reduced motion
+   ===================================================================== */
+
+/* 01 — Self-hosted web fonts (SIL OFL 1.1) — sources in ASSET_SOURCES.md.
+
+   `latin` subset only: it covers every character this site uses. */
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-latin-200-800.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-latin-italic-200-800.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin-italic-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin-italic-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../assets/fonts/dm-sans-latin-100-1000.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 02 — Tokens */
+
+:root {
+  /* colour */
+  --ivory:      #F3EFE4;
+  --pistachio:  #E4E6D9;
+  --sage:       #CDD6C4;
+  --olive:      #B5C0A9;
+  --sand:       #E9DDC9;
+  --ink:        #454A3F;
+
+  --ink-2:      #5C6154;
+  --ink-2-sage: #4F5448;
+  --ink-3:      #8A8F80;
+  --on-ink:     #F3EFE4;
+  --on-ink-2:   #CDD1C2;
+  --frame-bg:   #E9DDC9;
+
+  /* type */
+  --font-serif:  "Newsreader", Georgia, "Times New Roman", serif;
+  --font-script: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans:   "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-hero:       clamp(2.875rem, 6.2vw, 5.5rem);
+  --fs-h1:         clamp(2.625rem, 5.9vw, 5.25rem);
+  --fs-h2:         clamp(1.95rem, 3.6vw, 3.25rem);
+  --fs-h3:         clamp(1.45rem, 1.95vw, 1.75rem);
+  --fs-standfirst: clamp(1.1875rem, 1.667vw, 1.5rem);
+  --fs-body:       clamp(1rem, 1.18vw, 1.0625rem);
+  --fs-small:      0.9375rem;
+  --fs-cap:        0.8125rem;
+  --fs-pull:       clamp(1.8125rem, 3.056vw, 2.75rem);
+  --fs-statement:  clamp(2rem, 3.889vw, 3.5rem);
+
+  /* layout */
+  --margin:  clamp(20px, 4.2vw, 64px);
+  --gutter:  clamp(16px, 1.7vw, 24px);
+  --overlap: clamp(24px, 6.6vw, 96px);
+  --sec:     clamp(72px, 9vw, 136px);
+  --field-pad: clamp(40px, 5vw, 72px);
+  --nav-h: 84px;
+
+  /* distance from the viewport edge to the content grid (resolves against
+     the full-width section; never uses vw, so scrollbars cannot cause
+     horizontal overflow). .wrap and .grid--full must be direct children
+     of full-width sections. */
+  --edge: max(var(--margin), (100% - 1320px) / 2);
+
+  /* motion */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 240ms;
+  --t-med:  520ms;
+  --t-slow: 900ms;
+}
+
+/* 03 — Reset and base */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--ivory);           /* no white flash under view transitions */
+  color-scheme: light;                /* the theme is light ivory: light form controls and scrollbars */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* fine pointers: no page rubber-band; coarse pointers keep pull-to-refresh */
+@media (pointer: fine) {
+  html { overscroll-behavior: none; }
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;   /* short pages keep the ink footer on the bottom edge */
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, p, figure, blockquote, fieldset, legend { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+
+a { color: inherit; }
+
+button { font: inherit; color: inherit; }
+
+a, button, input, label { touch-action: manipulation; }   /* no double-tap zoom delay on controls */
+
+main {
+  display: block;
+  flex: 1 0 auto;
+}
+
+section[id], [id="main"] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+
+::selection { background: var(--sage); color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.site-footer :focus-visible { outline-color: var(--on-ink); }
+
+/* 04 — Typography */
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* authored headline lines */
+.l { display: block; }
+
+.standfirst {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: var(--fs-standfirst);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.pull {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-pull);
+  line-height: 1.1;
+}
+
+.statement {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: var(--fs-statement);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
+}
+
+/* caption line: place (left) · region (right) */
+.cap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;      /* a long place · region pair wraps instead of overflowing narrow phones */
+  gap: 2px 16px;
+  margin-top: 12px;
+  font-size: var(--fs-cap);
+  line-height: 1.45;
+}
+
+.cap span:first-child { font-weight: 500; color: var(--ink); }
+.cap span:last-child  { font-weight: 400; color: var(--ink-2); text-align: right; }
+
+/* 05 — Layout utilities */
+
+/* Standard content container. Geometrically identical to
+   `width: min(100% - 2*var(--margin), 1320px); margin-inline: auto` but
+   expressed as padding so bleed helpers stay exact at any viewport width. */
+.wrap {
+  width: 100%;
+  padding-inline: var(--edge);
+  margin-inline: auto;
+}
+
+/* 12-column grid inside .wrap. Column numbers in the wireframes refer to it. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* Full-width grid for compositions that bleed to the viewport edge:
+   one fluid track each side, then the same twelve content columns as
+   .wrap (verified identical geometry). Content column n = track n + 1,
+   so `grid-column: 2 / span 5` is "columns 1–5"; track 1 is a left
+   bleed, track -1 (14) a right bleed. */
+.grid--full {
+  --cw: calc((min(100% - 2 * var(--edge), 1320px) - 11 * var(--gutter)) / 12);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(12, minmax(0, var(--cw))) minmax(0, 1fr);
+  column-gap: var(--gutter);
+}
+
+/* 06 — Accessibility helpers */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 500 var(--fs-small)/1 var(--font-sans);
+  text-decoration: none;
+  border-radius: 2px;
+  transform: translateY(-64px);
+}
+
+.skip-link:focus-visible { transform: none; outline-color: var(--on-ink); }
+
+.component-fallback {
+  margin: 0;
+  padding: 16px var(--margin);
+  font: 500 var(--fs-small)/1.5 var(--font-sans);
+  color: var(--ink-2);
+}
+
+.component-fallback a { color: var(--ink); }
+
+/* 07 — Header and navigation */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--nav-h);
+  background: var(--ivory);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav__brand {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav__menu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-left: auto;
+}
+
+.nav__menu a {
+  padding-bottom: 6px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+  transition: background-size var(--t-fast) var(--ease-out);
+}
+
+.nav__menu a:hover,
+.nav__menu a:focus-visible,
+.nav__menu a[aria-current="page"] { background-size: 100% 1px; }
+
+.nav__meta { display: none; }
+
+/* hamburger — hidden on desktop */
+.nav__toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav__line {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.nav__line:nth-of-type(1) { top: calc(50% - 4px); }
+.nav__line:nth-of-type(2) { top: calc(50% + 2.5px); }
+
+html.menu-open .nav__line:nth-of-type(1) { transform: translateY(3.25px) rotate(45deg); }
+html.menu-open .nav__line:nth-of-type(2) { transform: translateY(-3.25px) rotate(-45deg); }
+
+html.menu-open { overflow: hidden; }   /* the page does not scroll behind the menu */
+
+/* mobile: the same list becomes a fixed sage overlay */
+@media (max-width: 899px) {
+  .nav__toggle { display: block; }
+
+  .nav__menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1;                 /* below the sticky header, above the page */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: calc(var(--nav-h) + 32px) max(var(--margin), env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(var(--margin), env(safe-area-inset-left));
+    background: var(--sage);
+    overscroll-behavior: contain;    /* the open menu is a full-screen drawer: scroll stays inside it */
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path 420ms var(--ease-out), visibility 0s linear 420ms;
+  }
+
+  html.menu-open .nav__menu {
+    clip-path: inset(0);
+    visibility: visible;
+    transition: clip-path 420ms var(--ease-out);
+  }
+
+  .nav__menu a {
+    display: inline-block;
+    align-self: flex-start;
+    padding-bottom: 4px;
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.25;
+    background-size: 0% 4px;
+  }
+
+  .nav__menu a:hover,
+  .nav__menu a:focus-visible,
+  .nav__menu a[aria-current="page"] { background-size: 100% 4px; background-image: linear-gradient(var(--olive), var(--olive)); }
+
+  .nav__meta {
+    display: block;
+    position: absolute;
+    right: var(--margin);
+    bottom: 28px;
+    left: var(--margin);
+    font-size: var(--fs-cap);
+    color: var(--ink-2-sage);
+  }
+}
+
+/* 08 — Footer */
+
+.site-footer {
+  position: relative;
+  margin-top: var(--sec);
+  padding-top: clamp(64px, 8vw, 112px);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 32px;
+}
+
+.footer__about   { grid-column: 1 / 6; }
+.footer__credits { grid-column: 6 / 9; }
+.footer__colophon { grid-column: 9 / 13; }
+
+.footer__about p {
+  max-width: 34ch;
+  margin-bottom: 16px;
+  color: var(--on-ink-2);
+}
+
+.footer__colophon {
+  font-size: var(--fs-small);
+  color: var(--on-ink-2);
+}
+
+/* the closing wordmark sits on the footer's bottom edge; the full line box
+   keeps the descenders inside the layout so they are never cut off */
+.footer__mark {
+  margin-top: clamp(40px, 6vw, 88px);
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(3rem, 12.5vw, 10.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  color: var(--on-ink);
+}
+
+/* 09 — Image frames (stable four-layer system; see DESIGN_SPEC §7) */
+
+.frame { margin: 0; }
+
+.frame__box {
+  aspect-ratio: var(--ratio, 3 / 2);
+  overflow: hidden;
+  background: var(--frame-bg);
+  isolation: isolate;
+  min-width: 0;
+}
+
+.frame__box--portrait  { --ratio: 4 / 5; }
+.frame__box--tall      { --ratio: 3 / 4; }
+.frame__box--landscape { --ratio: 3 / 2; }
+.frame__box--wide      { --ratio: 16 / 9; }
+.frame__box--panorama  { --ratio: 21 / 9; }
+.frame__box--square    { --ratio: 1; }
+
+.frame__scale {
+  width: 100%;
+  height: 100%;
+}
+
+.frame__scale img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+}
+
+/* hover zoom: linked frames only — touches the img, never the box */
+a .frame .frame__scale img,
+.frame--zoom .frame__scale img {
+  transition: transform var(--t-slow) var(--ease-out);
+}
+
+a:hover .frame .frame__scale img,
+a:focus-visible .frame .frame__scale img,
+.frame--zoom:hover .frame__scale img { transform: scale(1.035); }
+
+/* 10 — Text links and the primary button */
+
+.tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+  transition: background-size var(--t-fast) var(--ease-out);
+}
+
+.tlink:hover,
+.tlink:focus-visible { background-size: 100% 1px; }
+
+.tlink__arrow { flex: none; transition: transform var(--t-fast) var(--ease-out); }
+.tlink:hover .tlink__arrow,
+.tlink:focus-visible .tlink__arrow { transform: translateX(4px); }
+
+.tlink--light { color: var(--on-ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.btn:hover { background-color: #3e4337; }   /* ink darkened by 6% */
+.btn .tlink__arrow { transition: transform var(--t-fast) var(--ease-out); }
+.btn:hover .tlink__arrow,
+.btn:focus-visible .tlink__arrow { transform: translateX(4px); }
+
+/* 11 — Editorial components */
+
+/* section heading: h2 left (cols 1–6), optional standfirst right (cols 8–12) */
+.sec-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: end;
+}
+
+.sec-head h2 { grid-column: 1 / 7; }
+.sec-head .standfirst { grid-column: 8 / 13; padding-bottom: 0.25em; }
+
+/* place block: frame + optional title, two or three lines, text link. No box. */
+.place__body { margin-top: 18px; }
+.place__title { max-width: 18ch; }
+.place__text {
+  max-width: 38ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.place__body .tlink { margin-top: 14px; }
+
+/* 12 — Colour fields */
+
+.field--sage     { background: var(--sage); }
+.field--sand     { background: var(--sand); }
+.field--pistachio { background: var(--pistachio); }
+.field--ink      { background: var(--ink); color: var(--on-ink); }
+
+/* full-bleed field with content on the standard grid */
+.field {
+  padding-block: var(--field-pad);
+}
+
+/* background layer for fields whose edges are crossed by photographs
+   (clip-path on the section itself would clip the crossing photos) */
+.field__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 13 — Reveals and the page intro.
+   All initial-hidden states are gated behind html.js, so a page without
+   JS is fully visible. One-shot: JS adds .rv-in exactly once per element. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html.js .reveal {
+    transition:
+      opacity var(--t-med) var(--ease-out),
+      transform var(--t-med) var(--ease-out),
+      clip-path var(--t-slow) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  html.js .reveal.rv-up:not(.rv-in)      { opacity: 0; transform: translateY(24px); }
+  html.js .reveal.rv-fade:not(.rv-in)    { opacity: 0; }
+  html.js .reveal.clip-up:not(.rv-in)    { clip-path: inset(100% 0 0 0); }
+  html.js .reveal.clip-up.rv-in          { clip-path: inset(0); }
+  html.js .reveal.clip-down:not(.rv-in)  { clip-path: inset(0 0 100% 0); }
+  html.js .reveal.clip-down.rv-in        { clip-path: inset(0); }
+  html.js .reveal.clip-left:not(.rv-in)  { clip-path: inset(0 100% 0 0); }
+  html.js .reveal.clip-left.rv-in        { clip-path: inset(0); }
+  html.js .reveal.clip-right:not(.rv-in) { clip-path: inset(0 0 0 100%); }
+  html.js .reveal.clip-right.rv-in       { clip-path: inset(0); }
+  html.js .reveal.wipe:not(.rv-in)       { clip-path: inset(0 0 100% 0); }
+  html.js .reveal.wipe.rv-in             { clip-path: inset(0); }
+
+  /* masked headline lines (.l wrapped in an overflow-hidden .lm) */
+  html.js .lm {
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  html.js .rv-lines .l {
+    transform: translateY(112%);
+    transition: transform 720ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  html.js .rv-lines.rv-in .l { transform: none; }
+
+  /* the entrance scale lives on .frame__scale and settles at transform: none */
+  html.js .reveal[class*="clip-"] .frame__scale {
+    transition: transform var(--t-slow) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  html.js .reveal[class*="clip-"]:not(.rv-in) .frame__scale { transform: scale(1.06); }
+}
+
+/* 14 — Cross-document view transitions (browsers without support just navigate) */
+
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-out 420ms var(--ease-inout) both; }
+  ::view-transition-new(root) { animation: vt-in 420ms var(--ease-out) both; }
+}
+
+@keyframes vt-out {
+  to { opacity: 0.92; transform: scale(0.985); }
+}
+
+@keyframes vt-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0); }
+}
+
+/* 15 — Home: the cover (hero) */
+
+.hero__issue { grid-column: 2 / span 12; grid-row: 1; margin-top: 8px; }
+
+.hero__title {
+  grid-column: 2 / span 6;
+  grid-row: 2;
+  align-self: center;
+  z-index: 1;
+  font-size: var(--fs-hero);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+/* cols 6 → right bleed; hangs over the sage field by --overlap measured from
+   the photograph's edge (the caption band is 31px, so the whole figure pulls
+   by --overlap + 31px — the same convention the market portrait uses) */
+.hero__media {
+  grid-column: 7 / -1;
+  grid-row: 2;
+  margin-top: 28px;
+  margin-bottom: calc(-1 * var(--overlap) - 31px);
+  z-index: 2;
+}
+
+.hero__media .frame__box { --ratio: 4 / 3; }
+.hero__media .cap { padding-right: var(--edge); }
+.hero__media .cap span:last-child { color: var(--ink-2-sage); }
+
+.hero__field {
+  grid-column: 1 / span 9;       /* left bleed → column 8 */
+  grid-row: 3;
+}
+
+.hero__copy {
+  grid-column: 3 / span 4;
+  grid-row: 3;
+  align-self: center;
+  z-index: 1;
+  padding-block: var(--field-pad);
+}
+
+.hero__copy .standfirst { color: var(--ink-2-sage); max-width: 30ch; }
+.hero__copy .btn { margin-top: 24px; }
+
+/* 16 — Home: places worth wandering */
+
+.wander { padding-block: var(--sec) calc(var(--sec) * 0.7); }
+
+.wander .sec-head { margin-bottom: clamp(40px, 5vw, 72px); }
+
+.wander__provence { grid-column: 1 / 5; grid-row: 1; }
+
+.wander__paris {
+  grid-column: 6 / 13;
+  grid-row: 1;
+  margin-top: 150px;
+}
+
+.wander__riviera-media { grid-column: 2 / 9; grid-row: 2; margin-top: 64px; }
+
+.wander__riviera-body {
+  grid-column: 9 / 13;
+  grid-row: 2;
+  align-self: end;
+  margin-top: 64px;
+  padding-bottom: 48px;
+}
+
+/* 17 — Home: the lifestyle feature (sage field, full bleed) */
+
+.lifest {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--field-pad) 0;
+}
+
+.lifest__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sage);
+  pointer-events: none;
+}
+
+/* crosses the field's top edge: pulled up by the crossing plus the field's
+   own padding, so it ends exactly --overlap above the field */
+.lifest__terrace {
+  grid-column: 10 / 13;
+  grid-row: 1;
+  margin-top: calc(-1 * (var(--overlap) + var(--field-pad)));
+}
+
+.lifest__title { grid-column: 3 / 9; grid-row: 1; }
+
+/* the statement's second sentence: the page's one Cormorant italic line */
+.lifest__alt {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.lifest__copy {
+  grid-column: 3 / 7;
+  grid-row: 2;
+  padding-bottom: var(--field-pad);
+}
+
+.lifest__copy p {
+  max-width: 34ch;
+  color: var(--ink-2-sage);
+}
+
+/* crosses the field's bottom edge */
+.lifest__still {
+  grid-column: 7 / 10;
+  grid-row: 2;
+  align-self: end;
+  margin-bottom: calc(-1 * var(--overlap));
+}
+
+.lifest .grid { row-gap: 32px; }
+
+/* 18 — Home: notes from France */
+
+.notes { padding-block: var(--sec) 0; }
+
+.notes h2 { margin-bottom: clamp(32px, 4vw, 56px); }
+
+.notes__link { display: block; text-decoration: none; }
+
+.notes__a { grid-column: 1 / 7; grid-row: 1; }
+
+.notes__b {
+  grid-column: 7 / 13;
+  grid-row: 1;
+  margin-top: 64px;
+}
+
+/* 19 — Reduced motion: everything visible at once, nothing animates */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  html.js .reveal,
+  html.js .rv-lines .l,
+  html.js .reveal[class*="clip-"] .frame__scale,
+  html.js .reveal[class*="clip-"]:not(.rv-in) .frame__scale {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  a .frame .frame__scale img,
+  .frame--zoom .frame__scale img { transition: none; }
+  a:hover .frame .frame__scale img { transform: none; }
+
+  .nav__menu,
+  .nav__menu a,
+  .nav__line,
+  .tlink,
+  .tlink__arrow,
+  .btn,
+  .skip-link {
+    transition: none;
+  }
+
+  /* view transitions are not animated (their keyframes only exist inside
+     the prefers-reduced-motion: no-preference block above) */
+}
+
+/* 20 — Responsive recomposition */
+
+/* compact desktop (900–1199): the compositions hold, offsets tighten */
+@media (max-width: 1199px) {
+  .wander__paris { margin-top: 110px; }
+  .notes__b { margin-top: 48px; }
+}
+
+/* tablet (768–899): four columns instead of twelve; the full-width grid
+   flattens too, so `1 / -1` still means "edge to edge" */
+@media (max-width: 899px) {
+  .grid, .grid--full, .sec-head, .footer__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sec-head h2 { grid-column: 1 / 4; }
+  .sec-head .standfirst { grid-column: 1 / 4; margin-top: 16px; }
+
+  /* hero keeps the desktop shape, tightened to four columns */
+  .hero__issue { grid-column: 1 / -1; padding-inline: var(--edge); }
+  .hero__title { grid-column: 1 / 3; padding-left: var(--edge); }
+  .hero__media { grid-column: 3 / -1; margin-top: 20px; }
+  .hero__field { grid-column: 1 / -1; }
+  .hero__copy { grid-column: 1 / 3; padding-left: var(--edge); }
+
+  /* wander */
+  .wander__provence { grid-column: 1 / 3; }
+  .wander__paris { grid-column: 3 / 5; grid-row: 1; margin-top: 64px; }
+  .wander__riviera-media { grid-column: 1 / 4; grid-row: 2; margin-top: 48px; }
+  .wander__riviera-body { grid-column: 1 / 5; grid-row: 3; margin-top: 20px; padding-bottom: 0; }
+  .wander__riviera-body .place__body { margin-top: 0; }
+
+  /* lifestyle: statement full width, terrace crosses into it */
+  .lifest__title { grid-column: 1 / -1; }
+  .lifest__terrace { grid-column: 3 / 5; grid-row: 2; }
+  .lifest__copy { grid-column: 1 / 3; grid-row: 2; }
+  .lifest__still { grid-column: 2 / 5; grid-row: 3; }
+
+  /* notes */
+  .notes__a { grid-column: 1 / 5; }
+  .notes__b { grid-column: 1 / 5; grid-row: 2; margin-top: 40px; }
+
+  /* footer */
+  .footer__about { grid-column: 1 / 4; }
+  .footer__credits { grid-column: 1 / 3; }
+  .footer__colophon { grid-column: 1 / 5; }
+}
+
+/* mobile (<768): one column in reading order, crossings drop to 24px */
+@media (max-width: 767px) {
+  :root { --overlap: 24px; }   /* the crossing stays at 24px */
+
+  .grid, .grid--full, .sec-head, .footer__grid { grid-template-columns: 1fr; }
+
+  .sec-head h2, .sec-head .standfirst { grid-column: 1 / -1; }
+
+  /* hero recomposes: headline → photo (portrait) → sage field */
+  .hero__issue { margin-top: 4px; }
+  .hero__title { grid-column: 1 / -1; padding-inline: var(--edge); }
+  .hero__media {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 32px;
+    margin-bottom: calc(-1 * var(--overlap));
+  }
+  .hero__media .frame__box { --ratio: 4 / 5; }   /* same file, tighter crop */
+  .hero__media .cap { padding-inline: var(--edge); }
+  .hero__field { grid-column: 1 / -1; grid-row: 4; }
+  .hero__copy { grid-column: 1 / -1; grid-row: 4; padding-inline: var(--edge); }
+
+  .wander { padding-block: var(--sec) var(--sec); }
+  .wander__provence { grid-column: 1 / -1; grid-row: 1; }
+  .wander__paris { grid-column: 1 / -1; grid-row: 2; margin-top: 48px; }
+  .wander__riviera-media { grid-column: 1 / -1; grid-row: 3; margin-top: 48px; }
+  .wander__riviera-body { grid-column: 1 / -1; grid-row: 4; margin-top: 20px; }
+
+  /* the statement reads smaller so each sentence holds one line */
+  .lifest__title { grid-column: 1 / -1; font-size: 1.65rem; }
+  .lifest__terrace { grid-column: 1 / -1; grid-row: 2; }
+  .lifest__copy { grid-column: 1 / -1; grid-row: 3; }
+  .lifest__still { grid-column: 1 / -1; grid-row: 4; }
+
+  .footer__about { grid-column: 1 / -1; }
+  .footer__credits { grid-column: 1 / -1; }
+  .footer__colophon { grid-column: 1 / -1; }
+}
+
+/* ============================================================ page styles (merged at delivery)
+   destinations · experiences · culture · guide — all namespaced under .page--<name> */
+
+/* ===== destinations ===== */
+/* =====================================================================
+   BONJOUR, FRANCE. — destinations.css (the atlas)
+   Page-specific grids and components for destinations.html only.
+   Every rule is namespaced under .page--destinations.
+   Shared components (frames, caps, place blocks, fields, reveals,
+   tlinks) come from css/style.css and are not re-implemented here.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   01 — Intro on pistachio (field painted as a bg layer: the Provence
+   photograph crosses its bottom edge by --overlap)
+   --------------------------------------------------------------------- */
+
+.page--destinations .d-intro {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(48px, 5.5vw, 80px);
+  /* the photo pulled up below overlaps the last --overlap of this padding */
+  padding-bottom: calc(var(--overlap) + clamp(32px, 4vw, 56px));
+}
+
+.page--destinations .d-intro__bg { background: var(--pistachio); }
+
+.page--destinations .d-intro__title {
+  grid-column: 1 / 7;
+  grid-row: 1;
+}
+
+.page--destinations .d-intro__lede {
+  grid-column: 8 / 13;
+  grid-row: 1;
+  align-self: end;
+  max-width: 44ch;
+}
+
+.page--destinations .d-contents {
+  grid-column: 8 / 13;
+  grid-row: 2;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.page--destinations .d-contents ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 16px;
+}
+
+.page--destinations .d-contents a {
+  display: inline-block;
+  padding-bottom: 5px;
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+  transition: background-size var(--t-fast) var(--ease-out);
+}
+
+.page--destinations .d-contents a:hover,
+.page--destinations .d-contents a:focus-visible { background-size: 100% 1px; }
+
+/* ---------------------------------------------------------------------
+   02 — Provence feature (#provence): photo runs to the LEFT viewport
+   edge and its top crosses the pistachio field's bottom edge; the sage
+   panel overlaps the photo's right edge by --overlap and hangs --overlap
+   below the photo's caption
+   --------------------------------------------------------------------- */
+
+.page--destinations .d-provence {
+  padding-bottom: calc(var(--field-pad) + var(--overlap));
+}
+
+.page--destinations .d-provence__media {
+  grid-column: 1 / 9;             /* left bleed → content column 7 */
+  grid-row: 1;
+  margin-top: calc(-1 * var(--overlap));   /* crosses the pistachio edge */
+}
+
+/* the caption's left span sits at the viewport edge; its right span stops
+   short of the sage panel and is tinted for the sage it rides onto */
+.page--destinations .d-provence__media .cap {
+  padding-left: var(--edge);
+  padding-right: calc(var(--overlap) + var(--gutter));
+}
+
+.page--destinations .d-provence__media .cap span:last-child { color: var(--ink-2-sage); }
+
+.page--destinations .d-provence__panel {
+  grid-column: 9 / 14;            /* content columns 8–12 */
+  grid-row: 1;
+  align-self: end;
+  margin-left: calc(-1 * (var(--overlap) + var(--gutter)));
+  margin-bottom: calc(-1 * var(--overlap));
+  padding: var(--field-pad);
+  /* the panel's left strip lies on the photograph — keep every word on sage */
+  padding-left: calc(var(--field-pad) + var(--overlap));
+  /* positioned: paints above the clip-revealed figure, which forms a
+     stacking context that would otherwise cover the panel's text */
+  position: relative;
+}
+
+.page--destinations .d-provence__panel h2 { max-width: 12ch; }
+
+.page--destinations .d-provence__panel p {
+  margin-top: 20px;
+  max-width: 46ch;
+}
+
+.page--destinations .d-provence__panel .tlink { margin-top: 24px; }
+
+/* the five region sections carry h2 headings (sibling level to the
+   Provence feature, no level skip for heading navigation); the place-title
+   scale is restated so the type is visually unchanged */
+.page--destinations .d-reg .place__title {
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+/* ---------------------------------------------------------------------
+   03 — Paris & Île-de-France (#paris): portrait cols 1–4, text right
+   --------------------------------------------------------------------- */
+
+.page--destinations .d-paris {
+  padding-top: calc(var(--sec) * 0.7);
+  padding-bottom: calc(var(--sec) * 0.35);
+}
+
+.page--destinations .d-paris__media {
+  grid-column: 1 / 5;
+  grid-row: 1;
+}
+
+.page--destinations .d-paris__body {
+  grid-column: 5 / 8;
+  grid-row: 1;
+  align-self: end;
+}
+
+/* ---------------------------------------------------------------------
+   04 — The French Alps (#alps): 16:9 from column 6 to the right bleed,
+   dropped 120px, text below it
+   --------------------------------------------------------------------- */
+
+.page--destinations .d-alps { padding-bottom: calc(var(--overlap) + clamp(24px, 3.5vw, 48px)); }
+
+.page--destinations .d-alps__media {
+  grid-column: 7 / -1;            /* content column 6 → right bleed */
+  grid-row: 1;
+  margin-top: 120px;
+}
+
+.page--destinations .d-alps__media .cap { padding-right: var(--edge); }
+
+.page--destinations .d-alps__body {
+  grid-column: 7 / 11;
+  grid-row: 2;
+  margin-top: 28px;
+}
+
+/* ---------------------------------------------------------------------
+   05 — The sand band behind the Riviera and the Loire (bg layer, so
+   the photographs cross its top and bottom edges by --overlap)
+   --------------------------------------------------------------------- */
+
+.page--destinations .d-band {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--field-pad);
+}
+
+.page--destinations .d-band__bg { background: var(--sand); }
+
+/* — the French Riviera (#riviera): 3:4 on the right crossing the band's
+   top edge, text left of it — */
+
+.page--destinations .d-riviera { padding-bottom: clamp(48px, 6vw, 88px); }
+
+.page--destinations .d-riviera__media {
+  grid-column: 9 / 13;
+  grid-row: 1;
+  margin-top: calc(-1 * (var(--overlap) + var(--field-pad)));
+}
+
+.page--destinations .d-riviera__body {
+  grid-column: 5 / 9;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 16px;
+}
+
+/* — Loire Valley (#loire): 3:2 across cols 1–7 crossing the band's
+   bottom edge, text right of it — */
+
+.page--destinations .d-loire__media {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  margin-bottom: calc(-1 * (var(--overlap) + var(--field-pad)));
+}
+
+.page--destinations .d-loire__body {
+  grid-column: 8 / 12;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 24px;
+}
+
+/* ---------------------------------------------------------------------
+   06 — Normandy (#normandy): portrait cols 6–9, text left of it
+   --------------------------------------------------------------------- */
+
+.page--destinations .d-normandy {
+  padding-top: calc(var(--overlap) + clamp(32px, 4vw, 56px));
+  padding-bottom: calc(var(--sec) * 0.7);
+}
+
+.page--destinations .d-normandy__media {
+  grid-column: 6 / 10;
+  grid-row: 1;
+}
+
+.page--destinations .d-normandy__body {
+  grid-column: 2 / 6;
+  grid-row: 1;
+  align-self: center;
+}
+
+/* ---------------------------------------------------------------------
+   07 — Closing on sage: statement, glance list, one Provence detail
+   crossing the field's bottom edge (bg layer for the same reason)
+   --------------------------------------------------------------------- */
+
+.page--destinations .d-close {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(56px, 7vw, 104px);
+  padding-bottom: var(--field-pad);
+}
+
+.page--destinations .d-close__bg { background: var(--sage); }
+
+/* statement and its link read as one block; its bottom margin keeps the
+   second row (glance + photograph) clear of the statement */
+.page--destinations .d-close__head {
+  grid-column: 1 / 7;
+  grid-row: 1;
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+
+.page--destinations .d-close__cta { margin-top: 28px; }
+
+.page--destinations .d-glance {
+  grid-column: 1 / 9;
+  grid-row: 2;
+  align-self: start;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+/* the photograph shares the LAST row with the glance and is its tallest
+   item, so its negative bottom margin crosses the sage field's bottom
+   edge by exactly --overlap */
+.page--destinations .d-close__media {
+  grid-column: 9 / 13;
+  grid-row: 2;
+  align-self: start;
+  margin-bottom: calc(-1 * (var(--overlap) + var(--field-pad)));
+}
+
+.page--destinations .d-glance__title { margin-bottom: 24px; }
+
+.page--destinations .d-glance__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 14px;
+  max-width: 62ch;
+}
+
+.page--destinations .d-glance__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.1fr) minmax(0, 0.8fr);
+  column-gap: var(--gutter);
+  align-items: baseline;
+}
+
+.page--destinations .d-glance__region { font-weight: 500; }
+
+.page--destinations .d-glance__place,
+.page--destinations .d-glance__dir { color: var(--ink-2-sage); }
+
+.page--destinations .d-glance__dir { text-align: right; }
+
+/* ---------------------------------------------------------------------
+   08 — Compact desktop (900–1199): compositions hold, offsets tighten
+   --------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .page--destinations .d-alps__media { margin-top: 88px; }
+}
+
+/* ---------------------------------------------------------------------
+   09 — Tablet (768–899): recomposed on four columns
+   --------------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+
+  .page--destinations .d-intro__title { grid-column: 1 / -1; grid-row: 1; }
+  .page--destinations .d-intro__lede { grid-column: 1 / 3; grid-row: 2; margin-top: 36px; }
+  .page--destinations .d-contents { grid-column: 3 / 5; grid-row: 2; margin-top: 36px; }
+  .page--destinations .d-contents ul { grid-template-columns: minmax(0, 1fr); }
+
+  .page--destinations .d-provence__media { grid-column: 1 / 4; }
+  /* the panel stacks below the photo on tablet — no word over the picture */
+  .page--destinations .d-provence__panel {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    margin: 24px 0 0;
+    padding: clamp(28px, 4vw, 40px);
+  }
+  .page--destinations .d-provence__panel p { margin-top: 14px; }
+
+  .page--destinations .d-paris { padding-top: calc(var(--sec) * 0.55); }
+  .page--destinations .d-paris__media { grid-column: 1 / 3; }
+  .page--destinations .d-paris__body { grid-column: 3 / 5; }
+
+  .page--destinations .d-alps__media { grid-column: 2 / -1; margin-top: 64px; }
+  .page--destinations .d-alps__body { grid-column: 2 / 5; grid-row: 2; margin-top: 20px; }
+
+  .page--destinations .d-riviera__media { grid-column: 3 / 5; }
+  .page--destinations .d-riviera__body { grid-column: 1 / 3; }
+
+  /* Loire: the text leads and the full-width photograph is LAST in its
+     grid, so its negative bottom margin still crosses the band's bottom
+     edge by --overlap without riding into the caption */
+  .page--destinations .d-loire__media { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }
+  .page--destinations .d-loire__body { grid-column: 1 / 3; grid-row: 1; padding-bottom: 0; }
+
+  .page--destinations .d-normandy__media { grid-column: 3 / 5; }
+  .page--destinations .d-normandy__body { grid-column: 1 / 3; }
+
+  .page--destinations .d-close__head { grid-column: 1 / -1; grid-row: 1; margin-bottom: clamp(32px, 5vw, 48px); }
+  .page--destinations .d-close__media { grid-column: 3 / 5; grid-row: 2; }
+  /* the photo hangs --overlap + field padding below its row: keep the
+     glance clear of that overflow */
+  .page--destinations .d-glance {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: calc(var(--overlap) + var(--field-pad) + 24px);
+  }
+
+  .page--destinations .d-glance__list { max-width: none; }
+}
+
+/* ---------------------------------------------------------------------
+   10 — Mobile (<768): one column in reading order; crossings stay at
+   24px (--overlap is 24px below here)
+   --------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+  .page--destinations .d-intro { padding-top: 40px; padding-bottom: calc(var(--overlap) + 40px); }
+  .page--destinations .d-intro__title { grid-column: 1 / -1; }
+  .page--destinations .d-intro__lede { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }
+  .page--destinations .d-contents { grid-column: 1 / -1; grid-row: 3; margin-top: 36px; }
+
+  .page--destinations .d-provence__media { grid-column: 1 / -1; }
+  .page--destinations .d-provence__media .cap { padding-left: var(--edge); padding-right: var(--edge); }
+  .page--destinations .d-provence__panel {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 20px 0 0;
+    padding: var(--field-pad) var(--edge);
+  }
+
+  .page--destinations .d-paris { padding-top: calc(var(--sec) * 0.5); padding-bottom: calc(var(--sec) * 0.4); }
+  .page--destinations .d-paris__media { grid-column: 1 / -1; }
+  .page--destinations .d-paris__body { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; }
+
+  .page--destinations .d-alps__media { grid-column: 1 / -1; margin-top: 0; }
+  .page--destinations .d-alps__media .cap { padding-left: var(--edge); padding-right: var(--edge); }
+  .page--destinations .d-alps__body { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; padding-inline: var(--edge); }
+
+  /* the crossing margins keep their universal formula: the photo still
+     crosses each sand edge by exactly --overlap (24px here) */
+  .page--destinations .d-riviera { padding-bottom: calc(var(--sec) * 0.4); }
+  .page--destinations .d-riviera__media { grid-column: 1 / -1; }
+  .page--destinations .d-riviera__body { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; padding-bottom: 0; }
+
+  .page--destinations .d-loire__media { grid-column: 1 / -1; }
+  .page--destinations .d-loire__body { grid-column: 1 / -1; }
+
+  .page--destinations .d-normandy { padding-top: calc(var(--overlap) + 40px); padding-bottom: calc(var(--sec) * 0.5); }
+  .page--destinations .d-normandy__media { grid-column: 1 / -1; }
+  .page--destinations .d-normandy__body { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; }
+
+  .page--destinations .d-close { padding-top: calc(var(--sec) * 0.5); }
+  .page--destinations .d-close__head { grid-column: 1 / -1; grid-row: 1; margin-bottom: 32px; }
+  .page--destinations .d-close__cta { margin-top: 24px; }
+  .page--destinations .d-close__media { grid-column: 1 / -1; grid-row: 2; }
+  .page--destinations .d-glance {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: calc(var(--overlap) + var(--field-pad) + 24px);
+  }
+
+  .page--destinations .d-glance__list li {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+}
+
+/* ===== experiences ===== */
+/* =====================================================================
+   BONJOUR, FRANCE. — experiences page (the collage)
+   Namespaced under .page--experiences; desktop reference 1440.
+   Sections: intro + full-bleed market · local life · heritage (sand) ·
+   outdoors · coastal walks (sage panel) · art & architecture · closing.
+   ===================================================================== */
+
+/* — intro: title left, copy right, the market runs to both viewport edges — */
+
+.page--experiences .exp-intro { padding-top: clamp(12px, 1.5vw, 24px); }
+
+.page--experiences .exp-intro__head { align-items: end; }
+
+.page--experiences .exp-intro__title { grid-column: 1 / 7; grid-row: 1; }
+
+.page--experiences .exp-intro__copy {
+  grid-column: 8 / 13;
+  grid-row: 1;
+  align-self: end;
+  max-width: 30ch;
+  padding-bottom: 0.35em;
+}
+
+.page--experiences .exp-intro__media { margin-top: clamp(40px, 4.5vw, 64px); }
+
+/* the figure sits directly in the full grid (data-intro reveal, exempt from
+   the wrapper rule): track 1 / -1 runs to both viewport edges */
+.page--experiences .exp-intro__figure { grid-column: 1 / -1; }
+
+/* the caption keeps the content grid's left edge and its right label stops
+   short of the portrait that crosses the photo's bottom edge over columns
+   8–11: col 8 begins at ≈55–59% of the viewport at every desktop width, so
+   edge + 45% clears it with margin (verified at 1536/1440/1280/1100) */
+.page--experiences .exp-intro__figure .cap {
+  padding-left: var(--edge);
+  padding-right: calc(var(--edge) + 45%);
+}
+
+/* — local life: portrait crossing the market photo's bottom edge — */
+
+.page--experiences .exp-local { padding-bottom: var(--sec); }
+
+.page--experiences .exp-local__media {
+  grid-column: 8 / 12;   /* cols 8–11 */
+  grid-row: 1;
+  /* pull up over the market photo's bottom edge by --overlap; the extra
+     31px steps over the market caption (12px margin + one 13px/1.45 line),
+     which is safe because that caption is padded clear of columns 8–11 */
+  margin-top: calc(-1 * var(--overlap) - 31px);
+}
+
+.page--experiences .exp-local__body {
+  grid-column: 1 / 6;    /* cols 1–5 */
+  grid-row: 1;
+  align-self: center;
+}
+
+.page--experiences .exp-local__body p { max-width: 42ch; margin-top: 16px; }
+
+/* — heritage: paired portraits on a sand field, text right — */
+
+.page--experiences .exp-heritage {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--field-pad);
+}
+
+.page--experiences .exp-heritage__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sand);
+  pointer-events: none;
+}
+
+.page--experiences .exp-heritage__chateau { grid-column: 2 / 6; grid-row: 1; }   /* cols 2–5 */
+
+.page--experiences .exp-heritage__detail {
+  grid-column: 6 / 10;   /* cols 6–9, offset below its pair */
+  grid-row: 1;
+  margin-top: 140px;
+}
+
+.page--experiences .exp-heritage__body {
+  grid-column: 10 / 13;  /* cols 10–12 */
+  grid-row: 1;
+  align-self: center;
+}
+
+.page--experiences .exp-heritage__body p { margin-top: 16px; }
+.page--experiences .exp-heritage__body .pull { margin-top: 28px; }
+
+/* the second portrait of the pair follows ~140ms behind the first */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .page--experiences .exp-pair-b.reveal,
+  html.js .page--experiences .exp-pair-b.reveal .frame__scale { transition-delay: 140ms; }
+}
+
+/* — outdoors: wide photo to the left viewport edge, text beside it — */
+
+.page--experiences .exp-outdoors { padding-block: calc(var(--sec) * 0.5) var(--sec); }
+
+.page--experiences .exp-outdoors__grid { align-items: center; }
+
+.page--experiences .exp-outdoors__media { grid-column: 1 / 10; grid-row: 1; }    /* left bleed → col 8 */
+
+.page--experiences .exp-outdoors__media .cap { padding-left: var(--edge); }
+
+.page--experiences .exp-outdoors__body {
+  grid-column: 10 / span 4;  /* cols 9–12 */
+  grid-row: 1;
+  padding-left: clamp(8px, 1.5vw, 24px);
+}
+
+.page--experiences .exp-outdoors__body p { max-width: 38ch; margin-top: 16px; }
+
+/* — coastal walks: sage text panel crossed by the path photo,
+     the harbour crossing the panel's bottom edge — */
+
+.page--experiences .exp-coast {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--field-pad) 0;
+}
+
+/* the panel runs from the left edge to the start of column 7 (six column
+   widths plus six gutters), so the path photo (col 7 → right bleed, pulled
+   left by --overlap) crosses its right edge by exactly --overlap */
+.page--experiences .exp-coast__bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: calc(var(--edge) + (min(100% - 2 * var(--edge), 1320px) - 11 * var(--gutter)) / 2 + 6 * var(--gutter));
+  background: var(--sage);
+  pointer-events: none;
+}
+
+.page--experiences .exp-coast__grid {
+  align-items: center;
+  row-gap: clamp(40px, 4.5vw, 64px);
+}
+
+.page--experiences .exp-coast__body {
+  grid-column: 2 / 7;    /* cols 1–5, inside the panel */
+  grid-row: 1;
+  padding-block: 16px;
+}
+
+.page--experiences .exp-coast__body p { max-width: 40ch; margin-top: 16px; }
+
+.page--experiences .exp-coast__media {
+  grid-column: 8 / -1;   /* col 7 → right bleed */
+  grid-row: 1;
+  margin-left: calc(-1 * var(--overlap));
+}
+
+.page--experiences .exp-coast__media .cap { padding-right: var(--edge); }
+
+/* captions sit on sage here — except the harbour's, which hangs below the panel */
+.page--experiences .exp-coast__grid .cap span:last-child { color: var(--ink-2-sage); }
+
+.page--experiences .exp-coast__harbour {
+  grid-column: 3 / 6;    /* cols 2–4 */
+  grid-row: 2;
+  /* hang below the panel's bottom edge by exactly --overlap */
+  margin-bottom: calc(-1 * var(--overlap));
+}
+
+.page--experiences .exp-coast__harbour .cap span:last-child { color: var(--ink-2); }
+
+/* — art & architecture — */
+
+.page--experiences .exp-art { padding-block: var(--sec) calc(var(--sec) * 0.8); }
+
+.page--experiences .exp-art__grid { align-items: center; }
+
+.page--experiences .exp-art__media { grid-column: 1 / 9; grid-row: 1; }          /* cols 1–8 */
+
+.page--experiences .exp-art__body {
+  grid-column: 9 / 13;   /* cols 9–12 */
+  grid-row: 1;
+  padding-left: clamp(8px, 1.5vw, 24px);
+}
+
+.page--experiences .exp-art__body p { max-width: 38ch; margin-top: 16px; }
+
+/* — closing: statement, one italic line, the guide — */
+
+.page--experiences .exp-close__grid { align-items: start; }
+
+.page--experiences .exp-close__grid .statement { grid-column: 1 / 9; grid-row: 1; }
+
+.page--experiences .exp-close__pull {
+  grid-column: 4 / 12;
+  grid-row: 2;
+  margin-top: clamp(32px, 4vw, 56px);
+  max-width: 24ch;
+}
+
+.page--experiences .exp-close__action { grid-column: 1 / 6; grid-row: 3; margin-top: clamp(32px, 4vw, 56px); }
+
+/* =====================================================================
+   Responsive recomposition — re-declared grids, never shrunken ones
+   ===================================================================== */
+
+/* compact desktop (900–1199): hold the compositions, tighten the offsets */
+@media (max-width: 1199px) {
+  .page--experiences .exp-heritage__detail { margin-top: 110px; }
+  .page--experiences .exp-coast__body { grid-column: 2 / 6; }   /* cols 1–4 clear the photo's overhang */
+}
+
+/* tablet (768–899): four columns; crossings between photos are dropped,
+   the sage panel becomes a full-width band */
+@media (max-width: 899px) {
+  .page--experiences .exp-intro__title { grid-column: 1 / -1; }
+  .page--experiences .exp-intro__copy { grid-column: 1 / -1; grid-row: 2; margin-top: 16px; }
+  .page--experiences .exp-intro__figure .cap { padding-right: var(--edge); }
+
+  .page--experiences .exp-local__media { grid-column: 3 / 5; grid-row: 1; margin-top: 48px; }
+  .page--experiences .exp-local__body { grid-column: 1 / 3; grid-row: 1; }
+
+  .page--experiences .exp-heritage__chateau { grid-column: 1 / 3; grid-row: 1; }
+  .page--experiences .exp-heritage__detail { grid-column: 3 / 5; grid-row: 1; margin-top: 60px; }
+  .page--experiences .exp-heritage__body { grid-column: 1 / -1; grid-row: 2; margin-top: 40px; }
+
+  .page--experiences .exp-outdoors__media { grid-column: 1 / -1; }
+  .page--experiences .exp-outdoors__media .cap { padding-right: var(--edge); }
+  .page--experiences .exp-outdoors__body { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; padding-left: 0; }
+
+  .page--experiences .exp-coast__bg { width: 100%; }
+  .page--experiences .exp-coast__body { grid-column: 1 / -1; padding-inline: var(--edge); }
+  .page--experiences .exp-coast__media { grid-column: 1 / -1; grid-row: 2; margin-left: 0; margin-top: 8px; }
+  .page--experiences .exp-coast__media .cap { padding-left: var(--edge); }
+  .page--experiences .exp-coast__harbour { grid-column: 2 / 5; grid-row: 3; }
+  .page--experiences .exp-coast__grid { align-items: start; }
+
+  .page--experiences .exp-art__media { grid-column: 1 / -1; }
+  .page--experiences .exp-art__body { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; padding-left: 0; }
+
+  .page--experiences .exp-close__grid .statement { grid-column: 1 / -1; }
+  .page--experiences .exp-close__pull { grid-column: 2 / -1; }
+  .page--experiences .exp-close__action { grid-column: 1 / -1; }
+}
+
+/* mobile (<768): one column in reading order, crossings at 24px */
+@media (max-width: 767px) {
+  /* same file, taller crop: the panorama reads better with more height */
+  .page--experiences .exp-intro__figure .frame__box { --ratio: 16 / 9; }
+
+  .page--experiences .exp-local__media { grid-column: 1 / -1; grid-row: auto; margin-top: 40px; }
+  .page--experiences .exp-local__body { grid-column: 1 / -1; grid-row: auto; }
+
+  .page--experiences .exp-heritage__chateau { grid-column: 1 / -1; grid-row: auto; }
+  .page--experiences .exp-heritage__detail { grid-column: 1 / -1; grid-row: auto; margin-top: 24px; }
+  .page--experiences .exp-heritage__body { grid-row: auto; margin-top: 40px; }
+
+  .page--experiences .exp-outdoors__media { grid-row: auto; }
+  .page--experiences .exp-outdoors__body { grid-row: auto; }
+
+  .page--experiences .exp-coast__body { padding-block: 8px; }
+  .page--experiences .exp-coast__media { grid-row: auto; margin-top: 24px; }
+  .page--experiences .exp-coast__harbour { grid-column: 1 / -1; grid-row: auto; margin-bottom: calc(-1 * var(--overlap)); }
+  .page--experiences .exp-coast__harbour .cap { padding-inline: var(--edge); }
+
+  .page--experiences .exp-art__media { grid-row: auto; }
+  .page--experiences .exp-art__body { grid-row: auto; }
+
+  .page--experiences .exp-close__pull { grid-column: 1 / -1; }
+}
+
+/* ===== culture ===== */
+/* =====================================================================
+   BONJOUR, FRANCE. — Food & Culture (the journal)
+   Page compositions only; everything shared lives in css/style.css.
+   Namespaced under .page--culture.
+
+   01 intro (sand field, photo crossing its bottom edge)
+   02 a taste of France (staggered collage)
+   03 café culture (sage field, photo crossing its top edge)
+   04 French phrases (editorial list)
+   05 closing
+   06 responsive recomposition (900–1199 · 768–899 · <768)
+   ===================================================================== */
+
+/* 01 — intro: split sand field ---------------------------------------- */
+
+.page--culture .cintro {
+  /* bottom padding stays 0 so the photo's negative margin crosses the
+     field's bottom edge by exactly --overlap; the copy carries its own */
+  padding-block: var(--field-pad) 0;
+}
+
+/* rows keep their natural heights so the copy stays with the headline
+   (the photo, not the rows, drives the field's height) */
+.page--culture .cintro__grid { align-content: start; }
+
+.page--culture .cintro__title { grid-column: 1 / 7; grid-row: 1; }
+
+.page--culture .cintro__copy {
+  grid-column: 1 / 6;
+  grid-row: 2;
+  max-width: 34ch;
+  margin-top: 28px;
+  padding-bottom: var(--field-pad);
+}
+
+/* cols 8–11; crosses the field's bottom edge */
+.page--culture .cintro__media {
+  grid-column: 8 / 12;
+  grid-row: 1 / 3;
+  margin-bottom: calc(-1 * var(--overlap));
+}
+
+/* 02 — a taste of France: one staggered collage ------------------------ */
+
+.page--culture .taste { padding-block: var(--sec) clamp(112px, 9vw, 136px); }
+
+.page--culture .taste .sec-head { margin-bottom: clamp(40px, 5vw, 72px); }
+
+.page--culture .taste__grid { row-gap: clamp(48px, 5vw, 88px); }
+
+.page--culture .taste__a { grid-column: 1 / 5; grid-row: 1; }
+
+.page--culture .taste__b { grid-column: 5 / 10; grid-row: 1; margin-top: 80px; }
+
+/* offset ~260px below the tart's baseline: the collage never settles */
+.page--culture .taste__c { grid-column: 9 / 13; grid-row: 2; margin-top: 260px; }
+
+.page--culture .taste__d { grid-column: 4 / 9; grid-row: 2; }
+
+/* 03 — café culture: sage field crossed at the top edge ---------------- */
+
+.page--culture .cafe {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--field-pad) var(--sec);
+}
+
+.page--culture .cafe__bg { background: var(--sage); }
+
+.page--culture .cafe__title {
+  grid-column: 2 / 8;
+  grid-row: 1;
+  /* spec §4: the clamp is tuned so this 30-character line holds at every
+     test width beside the photo (cols 7 → right bleed) */
+  font-size: clamp(1.95rem, 3.2vw, 3.25rem);
+}
+
+.page--culture .cafe__copy {
+  grid-column: 2 / 7;
+  grid-row: 2;
+  margin-top: 24px;
+}
+
+.page--culture .cafe__copy p { max-width: 34ch; }
+
+.page--culture .cafe__copy .pull { margin-top: clamp(28px, 3.5vw, 48px); }
+
+/* cols 7 → right bleed; pulled up over the field's top edge by --overlap */
+.page--culture .cafe__media {
+  grid-column: 8 / -1;
+  grid-row: 1 / 3;
+  margin-top: calc(-1 * (var(--overlap) + var(--field-pad)));
+}
+
+.page--culture .cafe__media .cap { padding-right: var(--edge); }
+
+.page--culture .cafe .cap span:last-child { color: var(--ink-2-sage); }
+
+/* 04 — French phrases: editorial list, no boxes, no rules --------------- */
+
+.page--culture .phrases { padding-block: var(--sec) 0; }
+
+.page--culture .phrases .sec-head { margin-bottom: clamp(40px, 5vw, 72px); }
+
+.page--culture .phrases__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(48px, 7vw, 112px);
+  row-gap: clamp(24px, 3vw, 44px);
+  max-width: 1080px;
+}
+
+.page--culture .phrase {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.page--culture .phrase__fr {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+}
+
+.page--culture .phrase__en {
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+}
+
+/* 05 — closing ----------------------------------------------------------- */
+
+.page--culture .closing { padding-block: var(--sec) 0; }
+
+.page--culture .closing__statement { grid-column: 1 / 9; }
+
+.page--culture .closing .tlink {
+  grid-column: 1 / 9;
+  grid-row: 2;
+  justify-self: start;
+  margin-top: 36px;
+}
+
+/* 06 — responsive recomposition ----------------------------------------- */
+
+/* compact desktop (900–1199): compositions hold; nothing to re-declare */
+
+/* tablet (768–899): four columns */
+@media (max-width: 899px) {
+
+  .page--culture .cintro__title { grid-column: 1 / 3; }
+  .page--culture .cintro__copy { grid-column: 1 / 3; }
+  .page--culture .cintro__media { grid-column: 3 / 5; }
+
+  .page--culture .taste__a { grid-column: 1 / 3; }
+  .page--culture .taste__b { grid-column: 3 / 5; margin-top: 64px; }
+  .page--culture .taste__c { grid-column: 3 / 5; margin-top: 120px; }
+  .page--culture .taste__d { grid-column: 1 / 3; }
+
+  /* image first: the terrace crosses the field's top edge above the title */
+  .page--culture .cafe__media { grid-column: 2 / -1; grid-row: 1; margin-bottom: 16px; }
+  .page--culture .cafe__title { grid-column: 1 / -1; grid-row: 2; padding-inline: var(--edge); }
+  .page--culture .cafe__copy {
+    grid-column: 1 / 4;
+    grid-row: 3;
+    padding-left: var(--edge);
+    padding-bottom: var(--field-pad);
+  }
+
+  .page--culture .phrases__list { column-gap: clamp(32px, 6vw, 64px); }
+  .page--culture .phrase { flex-wrap: wrap; }   /* long glosses drop a line */
+}
+
+/* mobile (<768): one column in reading order, crossings at 24px */
+@media (max-width: 767px) {
+
+  .page--culture .cintro__title { grid-column: 1 / -1; grid-row: auto; }
+  .page--culture .cintro__copy { grid-column: 1 / -1; grid-row: auto; margin-top: 20px; padding-bottom: 0; }
+  .page--culture .cintro__media {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 32px;
+    margin-bottom: calc(-1 * var(--overlap));
+  }
+
+  .page--culture .taste__a,
+  .page--culture .taste__b,
+  .page--culture .taste__c,
+  .page--culture .taste__d { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+
+  .page--culture .cafe__media {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-top: calc(-1 * var(--overlap));
+  }
+  .page--culture .cafe__media .cap { padding-inline: var(--edge); }
+  .page--culture .cafe__title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 1.65rem;   /* keeps the 30-character line whole at 390 */
+  }
+  .page--culture .cafe__copy {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding-inline: var(--edge);
+    padding-bottom: 0;
+  }
+
+  .page--culture .phrases__list { grid-template-columns: 1fr; }
+  .page--culture .phrase { display: block; }
+  .page--culture .phrase__en { margin-top: 4px; }
+}
+
+/* ===== guide ===== */
+/* =====================================================================
+   The Guide — page stylesheet (.page--guide only)
+   01 intro · 02 when to go · 03 getting around · 04 itinerary timeline
+   05 packing checklist · 06 closing · 07 recomposition
+   ===================================================================== */
+
+/* 01 — intro: title and copy on ivory, a pistachio field below, the
+   railway photograph (cols 6 → right bleed) crossing its top edge */
+
+.page--guide .gintro__title {
+  grid-column: 2 / span 6;
+  grid-row: 1;
+  padding-top: clamp(48px, 6vw, 88px);
+}
+
+.page--guide .gintro__copy {
+  grid-column: 2 / span 5;
+  grid-row: 2;
+  align-self: start;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+.page--guide .gintro__media {
+  grid-column: 7 / -1;             /* content col 6 → right bleed */
+  grid-row: 2;
+  margin-top: clamp(24px, 3.5vw, 56px);
+  margin-bottom: calc(-1 * var(--overlap) - 31px);   /* photo edge crosses the field by --overlap (caption band = 31px) */
+  z-index: 2;
+}
+
+.page--guide .gintro__media .cap { padding-right: var(--edge); }
+
+.page--guide .gintro__field {
+  grid-column: 1 / span 9;         /* left bleed → content col 8 */
+  grid-row: 3;
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+/* 02 — when to go: four equal portraits in one calendar-ordered row */
+
+.page--guide .seasons { padding-block: var(--sec) calc(var(--sec) * 0.8); }
+
+.page--guide .seasons .sec-head { margin-bottom: clamp(40px, 5vw, 72px); }
+
+.page--guide .seasons__item { grid-column: auto / span 3; }
+
+/* 03 — getting around: two mirrored features, the second photo bleeding right */
+
+.page--guide .around { padding-block: var(--sec); }
+
+.page--guide .around .sec-head { margin-bottom: clamp(40px, 5vw, 72px); }
+
+.page--guide .around__train-media {
+  grid-column: 2 / span 7;         /* content cols 1–7 */
+  grid-row: 1;
+}
+
+.page--guide .around__train-body {
+  grid-column: 9 / span 5;         /* content cols 8–12 */
+  grid-row: 1;
+  align-self: center;
+}
+
+.page--guide .around__car-media {
+  grid-column: 7 / -1;             /* content col 6 → right bleed */
+  grid-row: 2;
+  margin-top: clamp(64px, 8vw, 128px);
+}
+
+.page--guide .around__car-media .cap { padding-right: var(--edge); }
+
+.page--guide .around__car-body {
+  grid-column: 2 / span 5;         /* content cols 1–5 */
+  grid-row: 2;
+  align-self: center;
+  margin-top: clamp(64px, 8vw, 128px);
+}
+
+.page--guide .around__body-copy {
+  max-width: 36ch;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+/* 04 — five days, an example: a vertical timeline on one olive axis */
+
+.page--guide .days { padding-block: var(--sec) calc(var(--sec) * 0.9); }
+
+.page--guide .days .sec-head { margin-bottom: clamp(40px, 5vw, 72px); }
+
+.page--guide .days__list { grid-column: 3 / 11; }
+
+.page--guide .tline__item {
+  position: relative;
+  padding-left: 44px;
+}
+
+.page--guide .tline__item + .tline__item { margin-top: clamp(36px, 4vw, 56px); }
+
+/* the axis is real, so each item carries its segment; the first starts at
+   the first node's centre and the last stops at the last node's centre */
+.page--guide .tline__item::before {
+  content: "";
+  position: absolute;
+  left: 7.25px;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--olive);
+}
+
+.page--guide .tline__item:first-child::before { top: 16px; }
+
+.page--guide .tline__item:last-child::before { bottom: calc(100% - 16px); }
+
+.page--guide .tline__node {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.page--guide .tline__text {
+  max-width: 52ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+/* 05 — before you go: the packing checklist on a sand field */
+
+/* restates the shared .field inset so the sand band's padding is explicit here too */
+.page--guide .pack { padding-block: var(--field-pad); }
+
+.page--guide .pack__grid { align-items: start; }
+
+.page--guide .pack__head { grid-column: 1 / 6; }
+
+.page--guide .pack__head p {
+  max-width: 30ch;
+  margin-top: 20px;
+  color: var(--ink-2);
+}
+
+.page--guide .packing {
+  grid-column: 7 / 13;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.page--guide .packing legend {
+  width: 100%;
+  padding: 0 0 16px;
+  border-bottom: 1px solid rgba(69, 74, 63, 0.35);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.page--guide .packing label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding-block: 14px;
+  cursor: pointer;
+}
+
+.page--guide .packing label + label {
+  border-top: 1px solid rgba(69, 74, 63, 0.16);
+}
+
+.page--guide .packing input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.page--guide .packing input[type="checkbox"]:checked { background-color: var(--ink); }
+
+.page--guide .packing label:hover input[type="checkbox"] { background-color: rgba(69, 74, 63, 0.08); }
+.page--guide .packing label:hover input[type="checkbox"]:checked { background-color: #3e4337; }
+
+/* the check mark: authored SVG wiped in over the box, left to right */
+.page--guide .packing input + span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 11px);
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.5 11.75 9.75 15.75 16.5 6.75' fill='none' stroke='%23F3EFE4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+
+.page--guide .packing input:checked + span::before { clip-path: inset(0); }
+
+.page--guide .packing input:checked + span { color: var(--ink-2); }
+
+.page--guide .packing__progress {
+  margin-top: 20px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.page--guide .packing__reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 10px 0 0;
+  padding: 0 0 4px;
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  font: 500 var(--fs-small)/1.2 var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+}
+
+.page--guide .packing__reset:hover,
+.page--guide .packing__reset:focus-visible { background-size: 100% 1px; }
+
+.page--guide .packing__note {
+  display: inline-block;
+  margin: 10px 0 0 24px;
+  font-size: var(--fs-cap);
+  color: var(--ink-2);
+}
+
+/* 06 — closing */
+
+.page--guide .outro { padding-block: var(--sec) 0; }
+
+.page--guide .outro .tlink { margin-top: 32px; }
+
+/* 07 — motion (reduced-motion users get instant states) */
+
+@media (prefers-reduced-motion: no-preference) {
+  .page--guide .packing input[type="checkbox"] { transition: background-color var(--t-fast) var(--ease-out); }
+  .page--guide .packing input + span { transition: color var(--t-fast) var(--ease-out); }
+  .page--guide .packing input + span::before { transition: clip-path var(--t-fast) var(--ease-out); }
+  .page--guide .packing__reset { transition: background-size var(--t-fast) var(--ease-out); }
+}
+
+/* 08 — recomposition */
+
+/* tablet (768–899): four columns; the intro stacks, the features stack */
+@media (max-width: 899px) {
+
+  .page--guide .gintro__title {
+    grid-column: 1 / -1;
+    padding-inline: var(--edge);
+  }
+
+  .page--guide .gintro__copy {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+    padding-inline: var(--edge);
+  }
+
+  .page--guide .gintro__media {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 40px;
+    margin-bottom: calc(-1 * var(--overlap));
+  }
+
+  .page--guide .gintro__media .cap { padding-inline: var(--edge); }
+
+  .page--guide .gintro__field {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    padding-block: clamp(48px, 8vw, 72px);
+  }
+
+  .page--guide .seasons__item { grid-column: auto / span 2; }
+
+  .page--guide .around__train-media { grid-column: 1 / -1; grid-row: 1; }
+  .page--guide .around__train-body { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }
+  .page--guide .around__car-media { grid-column: 1 / -1; grid-row: 3; margin-top: clamp(48px, 8vw, 72px); }
+  .page--guide .around__car-body { grid-column: 1 / -1; grid-row: 4; margin-top: 24px; }
+  .page--guide .around__car-media .cap { padding-inline: var(--edge); }
+
+  .page--guide .days__list { grid-column: 1 / -1; }
+
+  .page--guide .pack__head,
+  .page--guide .packing { grid-column: 1 / -1; }
+  .page--guide .pack__head p { margin-top: 16px; }
+  .page--guide .packing { margin-top: 32px; }
+}
+
+/* mobile (<768): one column; the season strip becomes a 2 × 2 set */
+@media (max-width: 767px) {
+
+  .page--guide .seasons__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  .page--guide .seasons__item { grid-column: auto; }
+
+  .page--guide .tline__item { padding-left: 36px; }
+
+  .page--guide .tline__item::before { left: 7.25px; }
+
+  .page--guide .outro { padding-block: calc(var(--sec) * 0.9) 0; }
+}
