@@ -1,83 +1,42 @@
 # bonjour, france.
 
-A five-page French travel guide with the feel of an independent travel magazine: places,
-experiences, food and culture, and a practical guide for planning a trip.
-Plain HTML, CSS and JavaScript — no framework, no build step, no dependencies.
+A five-page French travel guide with the feel of an independent travel magazine —
+places, experiences, food and culture, plus a practical trip-planning guide.
+Built with plain HTML, CSS and vanilla JavaScript. No frameworks, no build step.
 
-## Run it
+**Live:** https://parasteshpm.github.io/BonjourFrance/
 
-The shared navigation and footer are loaded with `fetch()`, so the site has to be served over
-HTTP. (Opened straight from disk, the pages still work but show a notice in place of the menu.)
+## Pages
 
-**VS Code** — open this folder and run *Live Server* (“Open with Live Server”).
+| Page | What it covers |
+|---|---|
+| [Home](https://parasteshpm.github.io/BonjourFrance/) | The cover — a headline, three places to wander, a lifestyle feature, journal notes |
+| [Destinations](https://parasteshpm.github.io/BonjourFrance/destinations.html) | Provence, Paris, the Alps, the Riviera, the Loire Valley, Normandy |
+| [Experiences](https://parasteshpm.github.io/BonjourFrance/experiences.html) | Markets, heritage, the outdoors, coastal walks, art & architecture |
+| [Food & Culture](https://parasteshpm.github.io/BonjourFrance/culture.html) | Four classic dishes, café culture, a small French phrase list |
+| [The Guide](https://parasteshpm.github.io/BonjourFrance/guide.html) | The four seasons, train vs car, a five-day example itinerary, a packing checklist |
 
-**Or any static server**, from this folder:
+## Run locally
+
+The shared navigation loads with `fetch()`, so serve the folder over HTTP:
 
 ```bash
 python3 -m http.server 5500
 ```
 
-Then open <http://localhost:5500/>. The folder can be deployed to any static host as it is.
+Then open <http://localhost:5500/>. Any static server (e.g. VS Code Live Server) works too.
 
-## Pages
+## How it's built
 
-| Page | File | What it is |
-|---|---|---|
-| Home | `index.html` | The cover: a headline, a dominant photograph, three places to wander, a lifestyle feature and two journal notes |
-| Destinations | `destinations.html` | The atlas: Provence in bloom, then Paris, the French Alps, the Riviera, the Loire Valley and Normandy |
-| Experiences | `experiences.html` | A collage: local life, heritage, the outdoors, coastal walks, art and architecture |
-| Food & Culture | `culture.html` | A journal: four dishes, café culture and a small French phrase list |
-| The Guide | `guide.html` | Planning: the four seasons, getting around by train and by car, a five-day example and a packing checklist |
-
-## Structure
-
-```text
-bonjour-france/
-├── index.html  destinations.html  experiences.html  culture.html  guide.html
-├── components/
-│   ├── navbar.html          the only place the menu markup and labels exist
-│   └── footer.html          the shared footer
-├── css/style.css            one stylesheet: fonts, tokens, components, each page's grids
-├── js/main.js               the bootstrap: components, current-page marking, menu, motion, checklist
-├── assets/
-│   ├── fonts/               self-hosted Newsreader, Cormorant Garamond and DM Sans
-│   ├── icons/               the favicon
-│   └── images/<page>/       photographs, two sizes each (-1600.jpg and -800.jpg)
-├── previews/desktop/        full-page screenshots at 1440px (one per page)
-├── previews/mobile/         full-page screenshots at 390px (one per page)
-├── AGENTS.md                start here for any future change to the site
-├── HARNESS.md               engineering and quality rules
-├── PREFERENCES.md           the approved design preferences
-├── IMAGE_STABILITY_PROMPT.md  the image stability contract (release gate)
-├── ASSET_SOURCES.md         source, author and licence of every photograph and font
-└── .gitignore
-```
-
-## How it is put together
-
-- **One menu, one footer.** Each page holds only empty mounts (`#site-header`, `#site-footer`);
-  `js/main.js` loads `components/navbar.html` and `components/footer.html` into them. Edit a
-  label in `navbar.html` and all five pages show the change on reload. There is no second copy
-  of the links in any page or script.
-- **The current page is marked from the URL** (`aria-current="page"`), so nothing has to be
-  kept in sync by hand.
-- **Stable images.** Every photograph sits in a frame whose aspect ratio is reserved before
-  the file loads (`width`/`height` attributes plus CSS `aspect-ratio`), the files are pre-cropped
-  to that ratio, and no frame is ever transformed by scrolling. The full contract, and the
-  checks to run after touching an image, are in `IMAGE_STABILITY_PROMPT.md`.
-- **Motion.** A short cross-document View Transition between pages where the browser supports
-  it (ordinary navigation everywhere else), one-time reveals with `IntersectionObserver`, and
-  nothing that intercepts a link or changes browser history. All of it is switched off by
-  `prefers-reduced-motion`, and content is fully visible without JavaScript.
-- **The packing checklist** on The Guide uses native checkboxes and remembers its state in
-  `localStorage` on that device; *Reset* clears it.
-- **Accessible by default:** semantic landmarks, a skip link, a keyboard-operable menu that
-  closes on Escape, visible focus, and body text at AA contrast on every background.
+- One shared navbar and footer (`components/`), loaded by `js/main.js` into empty mounts on each page — edit the menu once, all five pages update
+- One stylesheet (`css/style.css`); self-hosted fonts; stable image frames with reserved aspect ratios
+- Cross-page View Transitions where supported, scroll reveals via `IntersectionObserver`, `prefers-reduced-motion` respected; the packing checklist persists locally
+- Full-page screenshots live in `previews/` (desktop 1440px, mobile 390px)
 
 ## Credits
 
-The photographs come from Wikimedia Commons under CC0, CC BY, CC BY-SA or public-domain terms;
-the fonts are under the SIL Open Font License. Every source, author and licence is listed in
-`ASSET_SOURCES.md`. If you reuse a photograph elsewhere, keep its attribution.
+All photographs are locally stored and individually credited in
+[ASSET_SOURCES.md](ASSET_SOURCES.md) — Wikimedia Commons, CC0 / CC BY / CC BY-SA /
+public domain. Fonts are self-hosted under the SIL Open Font License.
 
-The screenshots in `previews/` are real browser captures of the finished site, not mockups.
+Deployment: GitHub Actions (`.github/workflows/deploy-pages.yml`) publishes `main` to GitHub Pages on every push.
