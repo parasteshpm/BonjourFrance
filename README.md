@@ -31,7 +31,6 @@ Then open <http://localhost:5500/>. Any static server (e.g. VS Code Live Server)
 - One shared navbar and footer (`components/`), loaded by `js/main.js` into empty mounts on each page — edit the menu once, all five pages update
 - One stylesheet (`css/style.css`); self-hosted fonts; stable image frames with reserved aspect ratios
 - Cross-page View Transitions where supported, scroll reveals via `IntersectionObserver`, `prefers-reduced-motion` respected; the packing checklist persists locally
-- Full-page screenshots live in `previews/` (desktop 1440px, mobile 390px)
 
 ## Credits
 
