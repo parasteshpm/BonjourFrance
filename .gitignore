@@ -37,3 +37,9 @@ node_modules/
 
 # Design-tool working files never belong in the deployable site
 .impeccable/
+
+# Internal working documents (kept locally, not published)
+AGENTS.md
+HARNESS.md
+PREFERENCES.md
+IMAGE_STABILITY_PROMPT.md
